@@ -4,7 +4,7 @@
 
 **Keep the gifts you love on your profile. Hide the rest in one go.**
 
-[**Try the live prototype**](https://grrrrrej.github.io/telegram-gift-visibility/) · [Watch the concept film](https://grrrrrej.github.io/telegram-gift-visibility/media/concept.mp4) · [Watch the working demo](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4)
+[**Try the live prototype**](https://grrrrrej.github.io/telegram-gift-visibility/) · [**Watch the demo · 29s**](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29)
 
 <a href="https://grrrrrej.github.io/telegram-gift-visibility/#gifts"><img src="media/preview.gif" width="384" alt="A bear, heart and diamond are selected individually. Select All expands the selection to 5,565 gifts before they are hidden."></a>
 
@@ -22,8 +22,8 @@ The same controls work for a small edit. Two identical bears can have different 
 
 | Video | What to look for |
 | --- | --- |
-| [Concept film · 29 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/concept.mp4) | The proposed iOS interaction, from scrolling a large collection to hiding and restoring gifts. |
-| [Working prototype · 38 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4) | A Chrome recording with automated pointer input. Watch the count change from 1 to 3, then 5,565. Guest View shows the result before the gifts are restored. |
+| [Main demo · 29 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29) | The proposed iOS interaction, from scrolling a large collection to hiding and restoring gifts. |
+| [Prototype recording · 38 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/walkthrough.mp4) | A Chrome recording with automated pointer input. Watch the count change from 1 to 3, then 5,565. Guest View shows the result before the gifts are restored. |
 
 ## Try a selective change
 
