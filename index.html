@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift visibility · Interactive prototype</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/lottie.min.js"></script>
+<script defer src="assets/stickers.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main id="phone" aria-label="Gift visibility prototype">
+ <div id="viewport" tabindex="-1">
+  <img id="profile" alt="bogdation, last seen just now" src="assets/cleanprofile.webp" draggable="false">
+  <nav id="tabs"><div class="rail"><i></i><button id="posts">Posts</button><button id="gifts">Gifts</button></div><button id="visitor" aria-pressed="false">Guest View</button></nav>
+  <img id="photos" src="assets/photos.webp" alt="Profile posts" draggable="false">
+  <section id="collection" hidden>
+   <div id="category">All Gifts</div>
+   <div id="grid" role="group" aria-label="Gifts"></div>
+   <p id="empty" hidden>No gifts to display</p>
+  </section>
+ </div>
+ <header id="head" hidden>
+  <div class="status"><span>9:41</span><svg width="75" height="16" viewBox="0 0 75 16" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="M2 14v-4m5 4V8m5 6V5m5 9V2"/><path stroke="currentColor" fill="none" stroke-width="2.6" d="M25 5q8-7 16 0M28 8q5-4 10 0M31 11q2-2 4 0"/><rect x="49" y="2" width="23" height="12" rx="4" stroke="currentColor" opacity=".5" fill="none"/><rect x="51" y="4" width="19" height="8" rx="2"/><path stroke="currentColor" d="M74 6v4"/></svg></div>
+  <div class="bar"><button id="back" class="glass" aria-label="Back to profile">‹</button><div id="title"></div><button id="edit" class="glass">Edit</button></div>
+ </header>
+ <footer id="panel" hidden><div id="tools"><button id="all">Select All</button><button id="apply"></button></div></footer>
+ <div id="toast" role="status" hidden></div>
+ <div class="island"></div><div class="indicator"></div>
+</main>
+</body></html>
