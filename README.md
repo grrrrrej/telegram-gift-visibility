@@ -6,9 +6,9 @@
 
 [**Try the live prototype**](https://grrrrrej.github.io/telegram-gift-visibility/) · [**Watch the demo · 29s**](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29)
 
-<a href="https://grrrrrej.github.io/telegram-gift-visibility/#gifts"><img src="media/preview.gif" width="384" alt="A bear, heart and diamond are selected individually. Select All expands the selection to 5,565 gifts before they are hidden."></a>
+<a href="https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29"><img src="media/preview.gif" width="480" alt="Long press a bear, select all 5,565 gifts, then hide and restore them."></a>
 
-*Tap the preview to open the gift grid. No sign-in required.*
+*Tap the preview to watch the full 29-second concept film.*
 
 </div>
 
@@ -20,10 +20,9 @@ The same controls work for a small edit. Two identical bears can have different 
 
 ## See it in action
 
-| Video | What to look for |
-| --- | --- |
-| [Main demo · 29 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29) | The proposed iOS interaction, from scrolling a large collection to hiding and restoring gifts. |
-| [Prototype recording · 38 seconds](https://grrrrrej.github.io/telegram-gift-visibility/media/walkthrough.mp4) | A Chrome recording with automated pointer input. Watch the count change from 1 to 3, then 5,565. Guest View shows the result before the gifts are restored. |
+[Watch the original concept film](https://grrrrrej.github.io/telegram-gift-visibility/media/demo.mp4?v=29) or [open the interactive grid](https://grrrrrej.github.io/telegram-gift-visibility/#gifts). Hold the bear, choose **Select All**, then **Hide 5,565 Gifts**. Repeat to show them again. The film includes camera movement and a before-and-after transition. The browser version lets you control the selection yourself.
+
+[View the full-size selection frame](https://grrrrrej.github.io/telegram-gift-visibility/media/selection.png?v=29)
 
 ## Try a selective change
 
@@ -32,10 +31,8 @@ Start with a fresh browser session in a private window, or use the restore instr
 1. Open [Gifts](https://grrrrrej.github.io/telegram-gift-visibility/#gifts). Hold the first bear marked **EL** for half a second. You can also press **Edit** and tap the bear.
 2. Tap the heart at the top right and the diamond in the second row. The header reads **3 Selected**. You can still scroll and change the selection.
 3. Press **Hide 3 Gifts**. Crossed eyes appear on those three cards. Their stickers play once under the icons.
-4. Switch to **Guest View**. The count drops to **5,562 Gifts**. The second bear is still there.
-5. Return to **Owner View**, select the three hidden cards and press **Show 3 Gifts**. Reload to check that your changes persist.
-
-[View the three-gift selection at full resolution](https://grrrrrej.github.io/telegram-gift-visibility/media/selection.png)
+4. Tap the square code icon at the top left for **Guest View**. The count drops to **5,562 Gifts**. The second bear is still there.
+5. Tap the back arrow to return to **Owner View**, select the three hidden cards and press **Show 3 Gifts**. Reload to check that your changes persist.
 
 ## How selection behaves
 
@@ -53,7 +50,7 @@ Start with a fresh browser session in a private window, or use the restore instr
 
 ## Implementation
 
-This is an independent browser prototype using a simulated collection. The profile and posts provide visual context. The gift grid, selection, visibility changes and guest preview run in the browser. No Telegram account is connected, and Guest View only simulates the public profile.
+This is an independent browser prototype using a simulated collection. The profile, unrelated tabs and Send Gifts to Friends label provide visual context. The gift grid, selection, visibility changes and guest preview run in the browser. No Telegram account is connected, and Guest View only simulates the public profile.
 
 - [Selection model](model.js) stores selected and hidden IDs in separate sets. Changes are applied before the visual transition, so scrolling away cannot interrupt them.
 - [Grid and gestures](app.js) render nearby rows on demand. A long press enters selection mode. Moving a finger cancels the hold so ordinary scrolling remains available.
@@ -86,4 +83,4 @@ node tests/touch.cjs https://grrrrrej.github.io/telegram-gift-visibility/
 
 ---
 
-Concept by [@grrrrrej](https://github.com/grrrrrej) · Sticker playback with [Lottie Web](vendor/LICENSE.md) · Independent project unaffiliated with Telegram.
+Concept by [@blackpean](https://t.me/blackpean) · Sticker playback with [Lottie Web](vendor/LICENSE.md) · Independent project unaffiliated with Telegram.

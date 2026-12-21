@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gift visibility · Interactive prototype</title>
 <link rel="stylesheet" href="style.css">
+<script>
+// Do not let native fragment scrolling hide the first row behind the sticky tabs.
+const initialView = location.hash;
+if (initialView === "#gifts" || initialView === "#guest") history.replaceState(null, "", location.pathname + location.search);
+</script>
 <script defer src="vendor/lottie.min.js"></script>
 <script defer src="assets/stickers.js"></script>
 <script defer src="model.js"></script>
@@ -13,8 +18,8 @@
 <body>
 <main id="phone" aria-label="Gift visibility prototype">
  <div id="viewport" tabindex="-1">
-  <img id="profile" alt="bogdation, last seen just now" src="assets/cleanprofile.webp" draggable="false">
-  <nav id="tabs"><div class="rail"><i></i><button id="posts">Posts</button><button id="gifts">Gifts</button></div><button id="visitor" aria-pressed="false">Guest View</button></nav>
+  <img id="profile" width="402" height="707" alt="bogdation, last seen just now" src="assets/cleanprofile.webp" draggable="false">
+  <nav id="tabs"><div class="rail"><i></i><button id="posts">Posts</button><button id="gifts">Gifts</button><span>Media</span><span>Files</span><span>Music</span></div></nav>
   <img id="photos" src="assets/photos.webp" alt="Profile posts" draggable="false">
   <section id="collection" hidden>
    <div id="category">All Gifts</div>
@@ -24,10 +29,10 @@
  </div>
  <header id="head" hidden>
   <div class="status"><span>9:41</span><svg width="75" height="16" viewBox="0 0 75 16" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="M2 14v-4m5 4V8m5 6V5m5 9V2"/><path stroke="currentColor" fill="none" stroke-width="2.6" d="M25 5q8-7 16 0M28 8q5-4 10 0M31 11q2-2 4 0"/><rect x="49" y="2" width="23" height="12" rx="4" stroke="currentColor" opacity=".5" fill="none"/><rect x="51" y="4" width="19" height="8" rx="2"/><path stroke="currentColor" d="M74 6v4"/></svg></div>
-  <div class="bar"><button id="back" class="glass" aria-label="Back to profile">‹</button><div id="title"></div><button id="edit" class="glass">Edit</button></div>
+  <div class="bar"><button id="visitor" class="glass" aria-pressed="false" aria-label="Guest View" title="Guest View"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="2" width="7.5" height="7.5" rx="2.5"/><rect x="14" y="2" width="7.5" height="7.5" rx="2.5"/><rect x="2" y="14" width="7.5" height="7.5" rx="2.5"/><path d="M14 13v3h3m4-3v3m-7 3v3m4-3h3v3"/></svg></button><div id="title"></div><button id="edit" class="glass">Edit</button></div>
  </header>
- <footer id="panel" hidden><div id="tools"><button id="all">Select All</button><button id="apply"></button></div></footer>
+ <footer id="panel" hidden><div id="tools"><span id="send" aria-hidden="true">Send Gifts to Friends</span><button id="all">Select All</button><button id="apply"></button></div></footer>
  <div id="toast" role="status" hidden></div>
- <div class="island"></div><div class="indicator"></div>
+ <img class="bezel" src="assets/bezel.png" alt="" draggable="false"><div class="indicator"></div>
 </main>
 </body></html>

@@ -23,7 +23,7 @@ let ids = model.visible(), inGifts = false, notifyTimer, press, blocked = -1;
 const rendered = new Map(), animations = new Map(), timers = new Map();
 const stride = 380/3, base = 815;
 function resize() {
-  const edge = innerWidth<=540 ? 0 : 54;
+  const edge = innerWidth<=540 ? 0 : 85;
   const scale = Math.min((innerWidth-edge)/402, (innerHeight-edge)/874);
   phone.style.setProperty('--scale', scale);
 }
@@ -84,21 +84,26 @@ function draw() {
 }
 function header() {
   head.hidden=viewport.scrollTop<205;
+  phone.classList.toggle('scrolled',viewport.scrollTop>400);
   const subtitle=viewport.scrollTop>610?fmt(ids.length)+' Gifts':'last seen just now';
-  const markup=model.editing?fmt(model.selected.size)+' Selected':'bogdation<small>'+subtitle+'</small>';
+  const markup=model.editing?fmt(model.selected.size)+' Selected':'<span class="level">5</span> bogdation<small>'+subtitle+'</small>';
   if(byId('title').innerHTML!==markup)byId('title').innerHTML=markup;
 }
 function update() {
   head.hidden=false;header();
   grid.classList.toggle('editing',model.editing);
   edit.hidden=model.guest||!inGifts;edit.textContent=model.editing?'Done':'Edit';
-  visitor.textContent=model.guest?'Owner View':'Guest View';
+  visitor.title=model.guest?'Owner View':'Guest View';
+  visitor.setAttribute('aria-label',visitor.title);
   visitor.setAttribute('aria-pressed',String(model.guest));
   visitor.disabled=model.editing;
-  panel.hidden=!model.editing;
+  panel.hidden=!inGifts||model.guest;
+  byId('send').hidden=model.editing;
+  phone.classList.toggle('selecting',model.editing);
   const n=model.selected.size,verb=model.action();
-  all.hidden=n===ids.length;
-  all.classList.toggle('secondary',n>0);
+  all.hidden=!model.editing||n===ids.length;
+  all.classList.toggle('secondary',n>1);
+  apply.classList.toggle('single',n===1);
   apply.hidden=!verb;
   if(verb){
     let target=0;
@@ -121,14 +126,23 @@ function tab(value) {
   byId('gifts').setAttribute('aria-pressed',String(value));
   byId('collection').hidden=!value;byId('photos').hidden=value;
   collection();
-  viewport.scrollTo({top:value?642:0,behavior:reduced.matches?'instant':'smooth'});
+  viewport.scrollTo({top:value?637:0,behavior:reduced.matches?'instant':'smooth'});
   if(value&&!reduced.matches)setTimeout(()=>{if(!model.editing&&inGifts)for(const id of ids.slice(0,8))play(id)},590);
 }
-byId('posts').onclick=byId('back').onclick=()=>tab(false);
+byId('posts').onclick=()=>tab(false);
 byId('gifts').onclick=()=>tab(true);
 visitor.onclick=()=>{model.preview(!model.guest);tab(true)};
 edit.onclick=()=>{if(model.editing)model.finish();else model.editing=true;update()};
-all.onclick=()=>{model.selectAll();update()};
+all.onclick=()=>{
+  model.selectAll();
+  const top=Math.max(0,Math.floor((viewport.scrollTop-base+150)/stride));
+  for (const [id,el] of rendered) {
+    const ms=Math.max(0,Math.floor(id/3)-top)*55+(id%3)*12;
+    el.style.setProperty('--wave',ms+'ms');
+  }
+  grid.classList.add('sweep');update();
+  setTimeout(()=>grid.classList.remove('sweep'),800);
+};
 apply.onclick=()=>{
   const result=model.apply(); if(!result)return;
   // Commit once, before the stagger. Leaving the view cannot cancel the change.
@@ -145,7 +159,6 @@ apply.onclick=()=>{
     },delay));
   }
   if(model.storageError)notify('Changes saved for this session only');
-  else notify(fmt(result.changed.size)+(result.action==='Hide'?' hidden':' shown on profile'));
 };
 function release(){
   if(press){clearTimeout(press.timer);press.el.classList.remove('held');press=null;}
@@ -174,5 +187,6 @@ grid.onclick=e=>{
 };
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){release();model.finish();update()}});
 viewport.addEventListener('scroll',()=>{release();header();draw()},{passive:true});
-tab(location.hash==='#gifts');
-if(location.hash==='#guest')visitor.click();
+tab(initialView==='#gifts');
+if(initialView==='#guest')visitor.click();
+addEventListener('hashchange',()=>{if(location.hash==='#gifts')tab(true)});

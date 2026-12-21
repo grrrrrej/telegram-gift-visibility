@@ -10,7 +10,7 @@ await page.goto(/^https?:/.test(target) ? target : url.pathToFileURL(path.resolv
 const tap=sel=>page.tap(sel),card=id=>'.gift[data-id="'+id+'"]';
 await tap('#gifts');await page.waitForTimeout(300);
 assert(await page.locator('.gift').count()<40);
-assert(await page.evaluate(()=>[...document.images].every(x=>x.naturalWidth>0)));
+await page.waitForFunction(()=>[...document.images].every(x=>x.complete && x.naturalWidth>0));
 const box=await page.locator(card(0)).boundingBox();
 const cdp=await page.context().newCDPSession(page);
 await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+50,y:box.y+55}]});
@@ -35,7 +35,7 @@ await tap('#edit');await tap(card(1));
 await page.evaluate(()=>document.querySelector('#viewport').scrollTop=1e6);
 await page.waitForSelector(card(5564));
 await tap(card(5564));assert.equal(await page.innerText('#apply'),'Hide 2 Gifts');
-await page.keyboard.press('Escape');assert(await page.isHidden('#panel'));
+await page.keyboard.press('Escape');assert(await page.isHidden('#apply'));assert(await page.isHidden('#all'));assert(await page.isVisible('#send'));
 await tap('#edit');await tap('#all');await tap('#apply');
 await tap('#visitor');assert(await page.isVisible('#empty'));await tap('#visitor');
 await tap('#edit');await tap('#all');assert.equal(await page.innerText('#apply'),'Show 5,565 Gifts');
